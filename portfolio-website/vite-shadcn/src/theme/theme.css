@@ -65,6 +65,7 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
 
+  --color-scrim: var(--scrim);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -107,6 +108,10 @@
   --devbar-height: 0px;
 
   --radius: 0.625rem;
+
+  /* Dimming layer under blocking overlays (password gate). Pure black in both
+   * modes; opacity is set where it is used (bg-scrim/50). */
+  --scrim: oklch(0 0 0);
 
   /* Light grey page, exactly #F3F4F4, the same grey baked into the portrait
    * image so the two blend with no seam. Cards stay white. */

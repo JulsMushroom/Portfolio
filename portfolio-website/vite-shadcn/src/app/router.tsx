@@ -23,6 +23,7 @@ import {
 } from "@tanstack/react-router";
 import { ThemeProvider } from "../theme/ThemeProvider";
 import DevBar from "../flows/_devbar/DevBar";
+import { SiteGate } from "./site-gate";
 import { routes, type FlowRoute } from "../flows/routes";
 
 const rootRoute = createRootRoute({
@@ -31,7 +32,10 @@ const rootRoute = createRootRoute({
       {/* Self-disables in production builds. Mounted once, here, so that
           designers never have a reason to open /app. */}
       <DevBar />
-      <Outlet />
+      {/* The whole site sits behind a shared login + password. */}
+      <SiteGate>
+        <Outlet />
+      </SiteGate>
     </ThemeProvider>
   ),
 });
