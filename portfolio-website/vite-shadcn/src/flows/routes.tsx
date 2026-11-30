@@ -13,6 +13,7 @@
 
 import type { ComponentType } from "react";
 import HomeScreen from "./home/HomeScreen";
+import CvScreen from "./cv/CvScreen";
 import PageStubScreen from "./pages/PageStubScreen";
 
 export type FlowRoute = {
@@ -42,7 +43,13 @@ export const routes: FlowRoute[] = [
     meta: { role: "visitor", flow: "Home", label: "Home" },
   },
   {
-    // Stub destinations for /about, /cv and /contact until they are designed.
+    // Public (outside the site password wall — see src/app/site-gate.tsx).
+    path: "cv",
+    component: CvScreen,
+    meta: { role: "visitor", flow: "CV", label: "CV" },
+  },
+  {
+    // Stub destinations for /about and /contact until they are designed.
     path: ":page",
     component: PageStubScreen,
     meta: {
