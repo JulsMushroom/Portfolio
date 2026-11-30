@@ -1,0 +1,10 @@
+# Yuliya Babkina
+
+> Product Designer (UX/UI). Product Designer with 7+ years of experience designing B2B SaaS platforms, enterprise systems, mobile apps and marketing websites across InsurTech, FinTech, healthcare, telecom, cybersecurity and cloud services. Owns the design process end to end, from research and information architecture to prototyping, design systems and delivery QA. Brings design into roadmap planning and product decisions, and turns complex role-based workflows into clear, consistent experiences.
+
+## CV
+
+- [CV (web page)](https://REPLACE-WITH-YOUR-DOMAIN.example/cv): the full CV as semantic HTML
+- [CV (Markdown)](https://REPLACE-WITH-YOUR-DOMAIN.example/cv/Yuliya_Babkina_Product_Designer_CV.md): plain-text export, best for AI agents
+- [CV (PDF)](https://REPLACE-WITH-YOUR-DOMAIN.example/cv/Yuliya_Babkina_Product_Designer_CV.pdf): printable, 2 pages
+- [CV (DOCX)](https://REPLACE-WITH-YOUR-DOMAIN.example/cv/Yuliya_Babkina_Product_Designer_CV.docx): editable Word version

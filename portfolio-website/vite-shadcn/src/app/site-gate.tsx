@@ -13,6 +13,7 @@
 // and replace ACCESS_HASH below.
 
 import { useState, type ReactNode } from "react";
+import { useLocation } from "@tanstack/react-router";
 import { PasswordGate } from "@/shared/ui/password-gate";
 
 const ACCESS_HASH = "f0a75cb18bc6eb6d1c2c9311f211f23d919c72b0691edf96649273bdb3d591c7";
@@ -39,7 +40,17 @@ async function sha256(text: string): Promise<string> {
   return Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+// Pages that stay public: recruiters, ATS tools and AI agents can't log in.
+// Everything else (case studies etc.) stays behind the wall. Files under
+// /cv/* (PDF, DOCX, MD) are static assets and never pass through this gate.
+const PUBLIC_PATHS = ["/cv"];
+
+function isPublicPath(pathname: string): boolean {
+  return PUBLIC_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+}
+
 export function SiteGate({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation();
   const [unlocked, setUnlocked] = useState(readUnlocked);
   const [error, setError] = useState<string>();
   const [pending, setPending] = useState(false);
@@ -58,7 +69,7 @@ export function SiteGate({ children }: { children: ReactNode }) {
   };
 
   return (
-    <PasswordGate locked={!unlocked} error={error} pending={pending} onSubmit={handleSubmit}>
+    <PasswordGate locked={!unlocked && !isPublicPath(pathname)} error={error} pending={pending} onSubmit={handleSubmit}>
       {children}
     </PasswordGate>
   );

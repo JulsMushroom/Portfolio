@@ -4,7 +4,7 @@ Status: approved 2026-11-25 · e9fd03f82079
 
 <!-- facts:begin (generated from code; never edit by hand) -->
 - **View:** HomeScreen (`src/flows/home/HomeScreen.tsx`)
-- **Kind:** page, with an inline drawer (shadcn Sheet)
+- **Kind:** page
 - **Route:** `/`
 - **Flow:** Home
 - **Role:** visitor

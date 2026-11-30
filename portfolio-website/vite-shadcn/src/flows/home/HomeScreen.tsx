@@ -9,21 +9,11 @@
 // the bottom of the viewport to signal that work follows. Below `lg` the page
 // stacks: portrait (head and shoulders) first, then text, then full-width CTAs.
 
-import type { ReactNode } from "react";
-import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader } from "@/components/ui/card";
-import {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
+import { PageLink, SiteHeader, type NavItem } from "@/shared/ui/site-header";
 import { Heading, Text } from "@/shared/ui/typography";
-
-type NavItem = { label: string; href: string };
+import { siteNav } from "../_mocks/nav";
 
 type Profile = {
   name: string;
@@ -36,13 +26,6 @@ type Profile = {
   portrait: { src: string; alt: string };
   nextWork: { label: string; index: string };
 };
-
-const defaultNav: NavItem[] = [
-  { label: "Work", href: "#work" },
-  { label: "About", href: "/about" },
-  { label: "CV ↗", href: "/cv" },
-  { label: "Contact", href: "/contact" },
-];
 
 const defaultProfile: Profile = {
   name: "Yuliya Babkina",
@@ -66,83 +49,12 @@ type Props = {
   profile?: Profile;
 };
 
-/** In-page anchors are plain links; everything else is a router link. */
-function PageLink({
-  href,
-  children,
-  ...props
-}: { href: string; children: ReactNode; className?: string }) {
-  if (href.startsWith("#")) {
-    return (
-      <a href={href} {...props}>
-        {children}
-      </a>
-    );
-  }
-  return (
-    <Link to={href} {...props}>
-      {children}
-    </Link>
-  );
-}
-
-export default function HomeScreen({ navItems = defaultNav, profile = defaultProfile }: Props) {
+export default function HomeScreen({ navItems = siteNav, profile = defaultProfile }: Props) {
   const { headline } = profile;
 
   return (
     <main className="relative isolate overflow-x-clip bg-background text-foreground">
-      {/* Nav — 104px high on large screens (peek math below depends on it). */}
-      <header className="relative z-20 flex items-center justify-between px-6 py-5 lg:px-24 lg:py-10">
-        <Button
-          asChild
-          variant="link"
-          className="h-auto p-0 text-lg leading-6 font-medium tracking-tight text-foreground hover:no-underline lg:text-xl"
-        >
-          <PageLink href="/">{profile.name}</PageLink>
-        </Button>
-
-        <nav aria-label="Primary" className="hidden items-center gap-10 lg:flex">
-          {navItems.map((item) => (
-            <Button
-              key={item.label}
-              asChild
-              variant="link"
-              className="h-auto p-0 text-base leading-6 font-normal text-foreground"
-            >
-              <PageLink href={item.href}>{item.label}</PageLink>
-            </Button>
-          ))}
-        </nav>
-
-        <Sheet>
-          <SheetTrigger asChild>
-            <Button
-              variant="link"
-              className="h-auto p-0 text-base leading-6 font-normal text-foreground lg:hidden"
-            >
-              Menu
-            </Button>
-          </SheetTrigger>
-          <SheetContent side="right">
-            <SheetHeader>
-              <SheetTitle>{profile.name}</SheetTitle>
-            </SheetHeader>
-            <nav aria-label="Mobile" className="flex flex-col gap-2 px-4">
-              {navItems.map((item) => (
-                <SheetClose key={item.label} asChild>
-                  <Button
-                    asChild
-                    variant="ghost"
-                    className="h-12 justify-start px-3 text-lg font-medium"
-                  >
-                    <PageLink href={item.href}>{item.label}</PageLink>
-                  </Button>
-                </SheetClose>
-              ))}
-            </nav>
-          </SheetContent>
-        </Sheet>
-      </header>
+      <SiteHeader name={profile.name} navItems={navItems} />
 
       {/* Portrait — in flow on small screens, a viewport-high clip box on large
           ones so the portrait bleeds off the bottom edge of the first screen. */}
