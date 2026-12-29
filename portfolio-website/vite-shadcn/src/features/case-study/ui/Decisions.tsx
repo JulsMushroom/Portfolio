@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { Heading, Text } from "@/shared/ui/typography";
 import { CaseFigure } from "./CaseMedia";
 import { Prose, Reading, Section } from "./Section";
-import type { Block, CaseStudy, Decision } from "./types";
+import type { Block, CaseStudy, Decision, Term } from "./types";
 
 function DecisionBlock({ base, block }: { base: string; block: Block }) {
   if (block.type === "paragraph") return <Prose paragraphs={[block.text]} />;
@@ -43,6 +43,40 @@ function DecisionBlock({ base, block }: { base: string; block: Block }) {
   );
 }
 
+/** Term and description pairs; the emphasised one is the trade-off. */
+export function TermList({
+  terms,
+  emphasisClassName = "bg-accent text-accent-foreground",
+}: {
+  terms: readonly Term[];
+  /** Surface of the emphasised term; change it where the accent matches the page. */
+  emphasisClassName?: string;
+}) {
+  return (
+    <dl className="flex w-full flex-col gap-6">
+      {terms.map((item) => (
+        <div
+          key={item.term}
+          className={cn(
+            "flex flex-col gap-1",
+            item.emphasis && cn("rounded-lg p-4", emphasisClassName)
+          )}
+        >
+          <dt className={cn(item.emphasis && "flex items-center gap-2")}>
+            {item.emphasis && <HeartHandshakeIcon className="size-5 shrink-0" aria-hidden />}
+            <Text variant="articleLabel" as="span">
+              {item.term}
+            </Text>
+          </dt>
+          <dd>
+            <Text variant="articleP">{item.description}</Text>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 function DecisionEntry({ decision }: { decision: Decision }) {
   return (
     <article className="flex flex-col items-start gap-6">
@@ -50,28 +84,7 @@ function DecisionEntry({ decision }: { decision: Decision }) {
         <Badge variant="secondary">{decision.tag}</Badge>
         <Heading level="articleSub">{decision.title}</Heading>
       </div>
-      <dl className="flex w-full flex-col gap-6">
-        {decision.terms.map((item) => (
-          <div
-            key={item.term}
-            className={cn(
-              "flex flex-col gap-1",
-              item.emphasis && "rounded-lg bg-accent p-4 text-accent-foreground"
-            )}
-          >
-            <dt className={cn(item.emphasis && "flex items-center gap-2")}>
-              {/* The emphasised term is the trade-off. */}
-              {item.emphasis && <HeartHandshakeIcon className="size-5 shrink-0" aria-hidden />}
-              <Text variant="articleLabel" as="span">
-                {item.term}
-              </Text>
-            </dt>
-            <dd>
-              <Text variant="articleP">{item.description}</Text>
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <TermList terms={decision.terms} />
     </article>
   );
 }

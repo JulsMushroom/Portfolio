@@ -8,10 +8,10 @@ Status: approved 2026-12-29 · a3548a888046
 - **Route:** `/`
 - **Flow:** Home
 - **Role:** visitor
-- **Opened from:** CaseStudyStubScreen (link); PageStubScreen (link)
+- **Opened from:** CaseStudyScreen (link); PageStubScreen (link)
 - **Exits:** a computed address (link)
 - **States:** no stories yet
-- **Data:** `navItems?: NavItem[]`; `profile?: Profile`; `projects?: Project[]`
+- **Data:** `navItems?: NavItem[]`; `profile?: Profile`; `projects?: Project[]`; `cases?: typeof editorialCases`
 - **Custom components:** none
 <!-- facts:end -->
 
@@ -21,28 +21,39 @@ The first screen a hiring manager, design leader, recruiter or peer sees. In a f
 ## Behaviour for developers
 - Nav: "Work" scrolls to the case-study card on this page (`#work`). "About", "CV ↗" and "Contact" are routes (`/about`, `/cv`, `/contact`) that currently open a stub screen. "CV ↗" is meant to open the CV, so decide whether it is a file or a page.
 - "Yuliya Babkina" (wordmark) goes to `/`.
-- "View my work" scrolls to `#work`. "Get in touch" goes to `/contact`. Replace the stub with the real contact destination.
+- "Get in touch" opens the contact dialog; the form opens a `mailto:` draft. Sending from the site itself needs a form service, not wired yet. The round double-arrow cue above the work list (named "View my work" for screen readers) scrolls to `#work`; it stays still when reduced motion is on.
 - Below `lg` the nav links collapse into a "Menu" button that opens a right-hand sheet with the same four links. Choosing a link closes the sheet.
 - All text, links and the next-work label come in through the `profile` and `navItems` props, so they can come from a CMS later.
 - Selected work shows the `projects` prop as a masonry grid: one column, two from `md`, three from `xl`. Order runs down each column.
-- Filter tabs: All (default), Branding, Web Design, Mobile Apps. A project can be in several categories. Switching tabs replays the entry animation.
+- Editorial case studies from `src/data/cases` come first in the grid, in the same project card as the rest. A protected one has a blurred image and "NDA · request access"; no request flow exists yet.
+- Filter tabs: All (default), Design Systems, Branding, Web Design, Mobile Apps. A project can be in several categories. Switching tabs replays the entry animation.
 - Each card fades and rises in the first time it scrolls into view. With reduced motion turned on, cards are simply visible.
 - "View Case Study" appears on hover or keyboard focus and goes to `/work/:id` (a stub for now). On touch screens it is always visible.
 
 ## Why this shape
 - One accent colour, highlighter yellow, used in only two places: the mark behind "UX debt" and the primary button. Everything else is black, white and grey (rule R2).
 - The headline is two lines at 1728px wide and set at 64px in Geist SemiBold with tight tracking. It scales down with the viewport until `lg`, then wraps naturally.
+- On large screens the hero is two columns: text on the left (52%), portrait on the right (48%). The headline wraps inside its column; the portrait is 15% wider than its column and reaches into the text one, under the text. The top of the head sits 60px above the role line.
 - The portrait is about 48% of the screen width, black and white, and bleeds off the bottom of the first viewport. It is smaller than before so the Selected work heading and filters can peek in under it and signal that work follows.
 - One left edge (96px on large screens, 24px on small) is shared by the nav, text and buttons. Spacing follows an 8px scale: eyebrow to headline 16, headline to summary 32, summary to buttons 40.
 - Primary is a filled yellow pill, secondary is an outlined pill. Both are 48px high.
-- On small screens the portrait comes first, cropped to head and shoulders, then the text, then full-width stacked buttons.
+- On small screens the role, headline, summary and both buttons fit in the first screen. The portrait takes the height that is left, fades into the page towards the bottom, and the text starts over the faded part. The two buttons share one row; on very narrow screens the second moves to its own line.
+
+- In the light theme the work list is a white block with light grey cards, set apart from the grey hero. It overlaps the hero like a large card, with rounded top corners and a faint shadow.
+
+- The hero also offers "Download CV" (the PDF), so a recruiter does not have to open the CV page.
+
+- "Get in touch" is the primary button in every hero. It opens a dialog with Telegram, WhatsApp, "Copy email" and a short form (name, email, what the person does, how to help; email and the last are required); the form opens the visitor's email app, so nothing is sent from the site itself.
+
+- Viewing the work is a scroll cue, not a button, so "Get in touch" and "Download CV" are the only buttons.
 
 ## Dropped alternatives
+- A wide split card with a serif title for the design system case: it looked unlike the other cards.
 - A highlighter built into the Heading component: the mark is inline in this screen because it is used once. Move it to `shared/ui` when a second screen needs it.
 - A text-only secondary button with an arrow: the outlined pill keeps the copy exactly as written.
 
 ## Open questions
-- The portrait image (`public/images/portrait.jpg`, 0.9 MB) was exported from Figma with the page grey (#F3F4F4) baked in as its background, so it blends into the page. In dark mode that grey rectangle would show. A transparent cut-out would fix that, and should be compressed further before launch.
+- The portrait (`public/images/portrait.webp`, 0.5 MB) is a transparent cut-out, so it sits on either theme. The left shoulder, cut off in the photo, was extended from the fabric next to it.
 - "Menu" on small screens is new copy that is not in the original content.
 - Only Tribela has a real thumbnail. The other five are abstract placeholder artwork in `public/images/work/`.
 - Impact statements come from the CV and describe scope, not measured results. Replace with real metrics where they exist and can be shared.

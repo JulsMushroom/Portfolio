@@ -14,7 +14,11 @@ export function Solution({ base, solution }: { base: string; solution: CaseStudy
       <Reading className="flex flex-col gap-8">
         <div className="grid items-start gap-8 md:grid-cols-2">
           {solution.gallery.map((media) => (
-            <CaseFigure key={media.caption.strong} base={base} media={media} />
+            <CaseFigure
+              key={media.type === "figure" ? media.image.file : media.images[0].file}
+              base={base}
+              media={media}
+            />
           ))}
         </div>
         <CaseFigure base={base} media={solution.closing} />
@@ -35,7 +39,10 @@ export function Impact({ base, impact }: { base: string; impact: CaseStudy["impa
   return (
     <Section {...impact}>
       <Reading>
-        <CaseImageView base={base} image={impact.image} backed className="max-w-2xl" />
+        {/* The panel spans the column; the dark screenshot stays small in the middle. */}
+        <div className="rounded-xl bg-secondary px-3 py-6 md:py-10">
+          <CaseImageView base={base} image={impact.image} className="mx-auto max-w-sm" />
+        </div>
       </Reading>
       <Reading className="flex flex-col gap-6">
         <figure>
