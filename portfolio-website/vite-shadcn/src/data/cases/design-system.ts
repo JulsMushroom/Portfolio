@@ -332,11 +332,5 @@ export const designSystemCase: EditorialCase = {
         { type: "paragraph", text: "I also learned to count partial wins as real wins. Our brand colour still doesn't fully pass, but it moved further than anyone expected, because I came with options rather than a demand." },
       ],
     },
-    {
-      title: "Bonus: 30-second version (for recruiter calls and LinkedIn)",
-      blocks: [
-        { type: "callout", label: "30-second summary", text: "\"On a white-label B2B platform, I found that accessibility fixes and visual quality were blocked by years of colour debt: 40 colours in code, 53 in Figma, none aligned. I mapped them into a three-tier token system with brand rules that keep every client accessible, and got the dev team and the PO behind it. Leadership didn't fund the refactor, so I shipped what I could (our primary colour from 2.54:1 to 4.24:1 contrast) and built the system so the next step is a one-line change.\"" },
-      ],
-    },
   ],
 };
