@@ -51,9 +51,9 @@
  * Tailwind v4 has no darkMode config option — this @custom-variant IS the
  * configuration. Remove it and every dark: utility in the app stops working,
  * including all of shadcn's own. */
-/* .theme-tribela is a light-only page scope, so dark: utilities (including the
+/* .theme-tribela and .theme-telecom are light-only page scopes, so dark: utilities (including the
  * ones inside components/ui) must not apply within it. */
-@custom-variant dark (&:is(.dark *):not(.theme-tribela, .theme-tribela *));
+@custom-variant dark (&:is(.dark *):not(.theme-tribela, .theme-tribela *, .theme-telecom, .theme-telecom *));
 
 @theme inline {
   /* The hero scroll cue: the arrows slide down and fade, again and again. */
@@ -259,6 +259,33 @@
   --muted-hover: color-mix(in oklch,var(--muted),var(--foreground) 5%);
 }
 
+/* ── Telecom case study ──
+ * A light-only page tinted #D3E3EB, chosen by the designer: an exception to R2
+ * for this page. The tint is a surface only, never text. */
+.theme-telecom {
+  color-scheme: light;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.906 0.0204 228.6); /* #D3E3EB */
+  --primary-foreground: oklch(0.145 0 0);
+  --secondary: oklch(0.96 0.009 228.6);
+  --secondary-foreground: oklch(0.145 0 0);
+  --muted: oklch(0.96 0.009 228.6);
+  --muted-foreground: oklch(0.44 0 0);
+  --accent: oklch(0.906 0.0204 228.6); /* #D3E3EB */
+  --accent-foreground: oklch(0.145 0 0);
+  --border: oklch(0.91 0.008 228.6);
+  --input: oklch(0.91 0.008 228.6);
+  --ring: oklch(0.145 0 0);
+  /* Derived on :root from the app palette, so derived again here. */
+  --secondary-hover: color-mix(in oklch,var(--secondary),var(--foreground) 5%);
+  --muted-hover: color-mix(in oklch,var(--muted),var(--foreground) 5%);
+}
+
 /* ── Editorial case hero ──
  * The band behind the hero: a grey whiteboard with a dot grid (rule R2). The hero
  * paints itself with the primary pair, so those are what the scope re-points. */
@@ -267,7 +294,8 @@
 :root:not(.dark) .theme-work,
 /* The "Other cases" row uses the same grey cards on white; a light-only client page keeps them in both themes. */
 :root:not(.dark) .theme-more-cases,
-.theme-tribela .theme-more-cases {
+.theme-tribela .theme-more-cases,
+.theme-telecom .theme-more-cases {
   --background: oklch(1 0 0);
   --card: oklch(0.9664 0.0011 197.1);
   --secondary: oklch(1 0 0);

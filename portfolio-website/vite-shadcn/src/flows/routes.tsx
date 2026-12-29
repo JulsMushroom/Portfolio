@@ -16,6 +16,7 @@ import HomeScreen from "./home/HomeScreen";
 import CvScreen from "./cv/CvScreen";
 import PageStubScreen from "./pages/PageStubScreen";
 import CaseStudyScreen from "./work/CaseStudyScreen";
+import TelecomScreen from "./work/TelecomScreen";
 import TribelaScreen from "./work/TribelaScreen";
 
 export type FlowRoute = {
@@ -54,6 +55,11 @@ export const routes: FlowRoute[] = [
     path: "work/tribela",
     component: TribelaScreen,
     meta: { role: "visitor", flow: "Work", label: "Tribela case study" },
+  },
+  {
+    path: "work/telecom",
+    component: TelecomScreen,
+    meta: { role: "visitor", flow: "Work", label: "Telecom case study" },
   },
   {
     path: "work/:id",
