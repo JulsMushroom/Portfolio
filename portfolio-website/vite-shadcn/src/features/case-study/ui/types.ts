@@ -8,8 +8,10 @@ export type CaseImage = { file: string; alt: string; width: number; height: numb
 export type Caption = { strong: string; text: string };
 
 export type Media =
-  | { type: "figure"; image: CaseImage; caption: Caption; /** "full" runs edge to edge. */
-      size?: "full" | "medium" | "small" }
+  | { type: "figure"; image: CaseImage; caption?: Caption; /** "full" runs edge to edge. */
+      size?: "full" | "medium" | "small";
+      /** A composed showcase with its own backdrop: both gallery columns, no panel. */
+      wide?: boolean }
   | { type: "pair"; images: readonly [CaseImage, CaseImage]; caption: Caption };
 
 export type Block =
@@ -49,6 +51,8 @@ export type CaseStudy = {
     rows: readonly (readonly [string, string, string])[];
   };
   decisions: SectionMeta & { items: readonly Decision[] };
+  /** A wide composition shown under the impact cards. */
+  showcase?: Media;
   solution: SectionMeta & { intro: string; gallery: readonly Media[]; closing: Media };
   reality: SectionMeta & { paragraphs: readonly string[] };
   impact: SectionMeta & {

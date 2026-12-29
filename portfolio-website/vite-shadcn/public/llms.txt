@@ -4,7 +4,7 @@
 
 ## CV
 
-- [CV (web page)](https://REPLACE-WITH-YOUR-DOMAIN.example/cv): the full CV as semantic HTML
-- [CV (Markdown)](https://REPLACE-WITH-YOUR-DOMAIN.example/cv/Yuliya_Babkina_Product_Designer_CV.md): plain-text export, best for AI agents
-- [CV (PDF)](https://REPLACE-WITH-YOUR-DOMAIN.example/cv/Yuliya_Babkina_Product_Designer_CV.pdf): printable, 2 pages
-- [CV (DOCX)](https://REPLACE-WITH-YOUR-DOMAIN.example/cv/Yuliya_Babkina_Product_Designer_CV.docx): editable Word version
+- [CV (web page)](https://www.yuliya-babkina.com/cv): the full CV as semantic HTML
+- [CV (Markdown)](https://www.yuliya-babkina.com/cv/Yuliya_Babkina_Product_Designer_CV.md): plain-text export, best for AI agents
+- [CV (PDF)](https://www.yuliya-babkina.com/cv/Yuliya_Babkina_Product_Designer_CV.pdf): printable, 2 pages
+- [CV (DOCX)](https://www.yuliya-babkina.com/cv/Yuliya_Babkina_Product_Designer_CV.docx): editable Word version

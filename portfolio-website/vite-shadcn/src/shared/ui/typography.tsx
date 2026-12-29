@@ -39,9 +39,9 @@ const headingVariants = cva("text-foreground scroll-m-20", {
   variants: {
     level: {
       // Hero / page-opening headline. Fluid on large screens so a two-line
-      // headline fits beside the portrait (64px at 1728px wide).
+      // headline fits beside the portrait (80px at 1728px wide).
       display:
-        "text-4xl leading-[1.11] font-semibold tracking-tight lg:text-[clamp(2.75rem,3.7vw,4rem)] lg:leading-[1.0625]",
+        "text-4xl leading-[1.11] font-semibold tracking-tight lg:text-[clamp(3rem,4.6vw,5rem)] lg:leading-[1.0625]",
       1: "text-3xl font-semibold tracking-tight",
       2: "text-2xl font-semibold tracking-tight",
       3: "text-lg font-semibold tracking-tight",

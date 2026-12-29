@@ -13,16 +13,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { messengers, openContact, type ContactLink } from "@/shared/ui/contact-links";
 import { Heading, Text } from "@/shared/ui/typography";
 
-export type GateContact = { label: string; /** base64-encoded URL */ link: string };
-
-// Deep links are stored encoded and only decoded on click, so the handle and
-// phone number never appear as text or href in the page.
-const DEFAULT_CONTACTS: GateContact[] = [
-  { label: "Telegram", link: "aHR0cHM6Ly90Lm1lL2p1X2xlc3NfdXg=" },
-  { label: "WhatsApp", link: "aHR0cHM6Ly93YS5tZS85OTU1OTk2ODYxMTE=" },
-];
+export type GateContact = ContactLink;
 
 export type PasswordGateProps = {
   /** When false, children render normally and no overlay is shown. */
@@ -45,7 +39,7 @@ export function PasswordGate({
   title = "Portfolio",
   description = "Contact me for access:",
   submitLabel = "Enter",
-  contacts = DEFAULT_CONTACTS,
+  contacts = messengers,
   error,
   pending = false,
   onSubmit = (login) => console.log("PasswordGate submit", login),
@@ -95,7 +89,7 @@ export function PasswordGate({
                     type="button"
                     variant="outline"
                     size="sm"
-                    onClick={() => window.open(atob(c.link), "_blank", "noopener")}
+                    onClick={() => openContact(c)}
                   >
                     {c.label}
                   </Button>

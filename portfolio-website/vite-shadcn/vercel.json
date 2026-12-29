@@ -1,6 +1,7 @@
 {
   "rewrites": [
     { "source": "/cv", "destination": "/cv/index.html" },
+    { "source": "/work/design-system", "destination": "/work/design-system/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

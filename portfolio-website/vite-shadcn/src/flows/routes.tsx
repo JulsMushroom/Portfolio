@@ -15,7 +15,7 @@ import type { ComponentType } from "react";
 import HomeScreen from "./home/HomeScreen";
 import CvScreen from "./cv/CvScreen";
 import PageStubScreen from "./pages/PageStubScreen";
-import CaseStudyStubScreen from "./work/CaseStudyStubScreen";
+import CaseStudyScreen from "./work/CaseStudyScreen";
 import TribelaScreen from "./work/TribelaScreen";
 
 export type FlowRoute = {
@@ -57,12 +57,12 @@ export const routes: FlowRoute[] = [
   },
   {
     path: "work/:id",
-    component: CaseStudyStubScreen,
+    component: CaseStudyScreen,
     meta: {
       role: "visitor",
       flow: "Work",
-      label: "Case study (stub)",
-      sampleParams: { id: "wellness" },
+      label: "Case study",
+      sampleParams: { id: "design-system" },
     },
   },
   {

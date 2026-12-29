@@ -55,16 +55,17 @@ const figureSizes = { full: "", medium: "max-w-md", small: "max-w-sm" } as const
 export function CaseFigure({ base, media, className }: { base: string; media: Media; className?: string }) {
   const single = media.type === "figure" ? media : undefined;
   const full = single?.size === "full";
+  const wide = single?.wide;
   // Narrower than the column, so it sits in the middle with its caption.
   const narrow = single?.size === "medium" || single?.size === "small";
 
   return (
-    <figure className={cn("flex flex-col gap-3", single?.size && figureSizes[single.size], narrow && "mx-auto w-full text-center", className)}>
+    <figure className={cn("flex flex-col gap-3", single?.size && figureSizes[single.size], wide && "md:col-span-2", narrow && "mx-auto w-full text-center", className)}>
       {media.type === "figure" ? (
         <CaseImageView
           base={base}
           image={media.image}
-          backed
+          backed={!wide}
           className={cn(full && "rounded-none")}
         />
       ) : (
@@ -75,11 +76,13 @@ export function CaseFigure({ base, media, className }: { base: string; media: Me
         </div>
       )}
       {/* Under a full-width figure the caption stays on the column's left edge. */}
-      <figcaption className={cn(full && "px-6")}>
-        <Text variant="articleCaption" className={cn("italic", full && "mx-auto max-w-3xl")}>
-          <strong className="text-foreground">{media.caption.strong}</strong> {media.caption.text}
-        </Text>
-      </figcaption>
+      {media.caption && (
+        <figcaption className={cn(full && "px-6")}>
+          <Text variant="articleCaption" className={cn("italic", full && "mx-auto max-w-3xl")}>
+            <strong className="text-foreground">{media.caption.strong}</strong> {media.caption.text}
+          </Text>
+        </figcaption>
+      )}
     </figure>
   );
 }

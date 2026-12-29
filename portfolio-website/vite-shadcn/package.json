@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "concurrently -k -n app,storybook -c cyan,magenta \"npm:dev:app\" \"npm:dev:storybook\"",
-    "build": "node scripts/generate-cv-md.mjs && tsc -b && vite build && vite build --ssr src/prerender/cv-entry.tsx --outDir dist-ssr && node scripts/prerender-cv.mjs",
+    "build": "node scripts/generate-cv-md.mjs && tsc -b && vite build && vite build --ssr src/prerender/cv-entry.tsx --outDir dist-ssr && node scripts/prerender-cv.mjs && node scripts/prerender-cases.mjs",
     "cv:md": "node scripts/generate-cv-md.mjs",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",

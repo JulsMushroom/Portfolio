@@ -14,12 +14,14 @@ type ProjectCardProps = {
   title: string;
   industry: string;
   impact: string;
-  thumbnail: { src: string; alt: string; width: number; height: number };
+  thumbnail: { src: string; alt: string; width: number; height: number; board?: boolean };
   href: string;
+  /** Under NDA: the image is blurred and labelled. */
+  locked?: boolean;
   className?: string;
 };
 
-export function ProjectCard({ title, industry, impact, thumbnail, href, className }: ProjectCardProps) {
+export function ProjectCard({ title, industry, impact, thumbnail, href, locked, className }: ProjectCardProps) {
   const { ref, shown } = useReveal();
 
   return (
@@ -32,14 +34,21 @@ export function ProjectCard({ title, industry, impact, thumbnail, href, classNam
       )}
     >
       <Card className="group/project gap-0 rounded-3xl py-0 ring-0 [--card-spacing:--spacing(6)]">
-        <div className="relative overflow-hidden">
+        {/* `board` sets a transparent drawing on the dot grid the case hero uses. */}
+        <div className={cn("relative overflow-hidden", thumbnail.board && "figure-board")}>
           <img
             src={thumbnail.src}
             alt={thumbnail.alt}
             width={thumbnail.width}
             height={thumbnail.height}
-            className="block h-auto w-full motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover/project:scale-105"
+            className={cn(
+              "block h-auto w-full",
+              thumbnail.board && "aspect-4/3 object-contain p-6",
+              "motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover/project:scale-105",
+              locked && "blur-lg"
+            )}
           />
+          {locked && <Badge className="absolute top-4 left-4">NDA · request access</Badge>}
           <div className="absolute inset-0 flex items-end justify-center p-4 transition-opacity duration-300 group-focus-within/project:opacity-100 group-hover/project:opacity-100 [@media(hover:hover)]:items-center [@media(hover:hover)]:bg-scrim/40 [@media(hover:hover)]:opacity-0">
             <Button asChild variant="highlight" size="xl">
               <Link to={href} aria-label={`View Case Study: ${title}`}>

@@ -56,8 +56,27 @@
 @custom-variant dark (&:is(.dark *):not(.theme-tribela, .theme-tribela *));
 
 @theme inline {
+  /* The hero scroll cue: the arrows slide down and fade, again and again. */
+  --animate-scroll-cue: scroll-cue 1.6s ease-in-out infinite;
+
+  @keyframes scroll-cue {
+    0% {
+      translate: 0 -6px;
+      opacity: 0;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      translate: 0 6px;
+      opacity: 0;
+    }
+  }
+
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-sans);
+  /* Body text is Geist Light; `font-normal` follows it. */
+  --font-weight-normal: 300;
 
   --color-highlight: var(--highlight);
   --color-highlight-foreground: var(--highlight-foreground);
@@ -240,12 +259,75 @@
   --muted-hover: color-mix(in oklch,var(--muted),var(--foreground) 5%);
 }
 
+/* ── Editorial case hero ──
+ * The band behind the hero: a grey whiteboard with a dot grid (rule R2). The hero
+ * paints itself with the primary pair, so those are what the scope re-points. */
+/* Home work list: a white block with light grey cards (badges turn white so
+ * they stay visible). The dark theme keeps its own surfaces. */
+:root:not(.dark) .theme-work,
+/* The "Other cases" row uses the same grey cards on white; a light-only client page keeps them in both themes. */
+:root:not(.dark) .theme-more-cases,
+.theme-tribela .theme-more-cases {
+  --background: oklch(1 0 0);
+  --card: oklch(0.9664 0.0011 197.1);
+  --secondary: oklch(1 0 0);
+}
+
+/* The work list lies over the hero like a sheet: a faint shadow on its top edge. */
+.theme-work {
+  box-shadow: 0 -12px 40px -12px oklch(0 0 0 / 0.1);
+}
+
+/* A case study reads on white; the dark theme keeps its own background. */
+:root:not(.dark) .theme-case-page {
+  --background: oklch(1 0 0);
+}
+
+.theme-case-hero {
+  --primary: oklch(0.988 0.002 250);
+  --board-dot: oklch(0.95 0.003 250);
+  --primary-foreground: oklch(0.145 0 0);
+  --foreground: oklch(0.145 0 0);
+  --muted-foreground: oklch(0.4 0 0);
+}
+.dark .theme-case-hero {
+  --primary: oklch(0.22 0 0);
+  --board-dot: oklch(0.32 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --foreground: oklch(0.985 0 0);
+  --muted-foreground: oklch(0.8 0 0);
+}
+
+.theme-case-hero > header {
+  background-image: radial-gradient(circle, var(--board-dot) 0.75px, transparent 1.25px);
+  background-size: 14px 14px;
+}
+
+/* ── Case figures ──
+ * Screenshots and boards are drawn for a white page, so the panel behind them
+ * stays white with or without .dark. */
+:root {
+  --figure: oklch(1 0 0);
+  --figure-board: oklch(0.988 0.002 250);
+  --figure-board-dot: oklch(0.95 0.003 250);
+}
+@theme inline {
+  --color-figure: var(--figure);
+}
+
+/* The hero's light dot grid, for figures; the same in the dark theme. */
+.figure-board {
+  background-color: var(--figure-board);
+  background-image: radial-gradient(circle, var(--figure-board-dot) 0.75px, transparent 1.25px);
+  background-size: 14px 14px;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background font-normal text-foreground;
   }
 }
 

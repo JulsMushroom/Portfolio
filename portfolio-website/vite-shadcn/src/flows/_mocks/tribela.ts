@@ -16,13 +16,12 @@ export const tribela: CaseStudy = {
   back: { label: "Back to work", href: "/#work" },
   hero: {
     eyebrow: "Case study · iOS · Social networking",
-    title: "Tribela: social media teens don't have to brace for",
+    title: "Social media teens don't have to brace for",
     lead: "A safety-first social app for teens aged 13 to 16, designed and shipped on about 5% of the build budget while the brand was replaced mid-development.",
     meta: [
       { term: "Role", description: "Sole Product Designer, end to end" },
       { term: "Timeline", description: "Feb 2025 to beta; App Store Dec 2025" },
       { term: "Team", description: "The only full-time person on the product side, in a largely part-time team" },
-      { term: "Client", description: "Tribela GmbH, via Emerline / LeverX" },
     ],
     image: image("hero.webp", 800, 964, "Tribela profile, discussion thread and post cards in the new brand"),
   },
@@ -31,6 +30,11 @@ export const tribela: CaseStudy = {
     { icon: "tokens", title: "58 → 52 tokens.", text: "A two-layer colour system let a new brand land without redesigning screens." },
     { icon: "safety", title: "\"A sense of safety\".", text: "From an App Store review, January 2026." },
   ],
+  showcase: {
+    type: "figure",
+    wide: true,
+    image: image("app-mosaic.webp", 2000, 1143, "A mosaic of app screens: comments, profile, the \"Keep it real\" onboarding step, feed and personalisation"),
+  },
   context: {
     id: "context",
     badge: "01 Context",
@@ -128,9 +132,11 @@ export const tribela: CaseStudy = {
         ],
         after: [
           {
-            type: "figure",
-            size: "small",
-            image: image("brand-old.webp", 1330, 1042, "Old colour palette compared with the client's new brand colours"),
+            type: "pair",
+            images: [
+              image("brand-old.webp", 1330, 1042, "Old colour palette compared with the client's new brand colours"),
+              image("screens-old.webp", 1700, 1332, "Old colors on initial mocks: selfie capture, a profile and a chat"),
+            ],
             caption: {
               strong: "The brand we had vs. the brand we got.",
               text: "Blue primary became teal; purple-tinted neutrals had no counterpart. This wasn't a tweak, it was a different colour model.",
@@ -257,22 +263,25 @@ export const tribela: CaseStudy = {
     gallery: [
       {
         type: "figure",
-        image: image("feed-personalisation.webp", 1800, 962, "Feed personalisation flow with themes and content types"),
+        wide: true,
+        image: image("app-overview.webp", 2000, 1286, "Welcome screen, feed, messages and own profile side by side"),
+      },
+      {
+        type: "figure",
+        wide: true,
+        image: image("feed-personalisation.webp", 2000, 1286, "App screens around the \"Your feed, your rules\" intro: posting, comments, messages and feed personalisation"),
         caption: { strong: "Your feed, your rules.", text: "Themes and content types replace an opaque algorithm. The store listing later used this as its headline." },
       },
       {
         type: "figure",
-        image: image("audio.webp", 1800, 962, "Audio post preview and how it appears in the feed"),
+        wide: true,
+        image: image("audio.webp", 2000, 1286, "Recording a voice post, the post under review in the feed, and feed personalisation"),
         caption: { strong: "Voice notes as posts.", text: "Recorded live, previewed before posting, moderated like everything else." },
       },
       {
         type: "figure",
-        image: image("carousel.webp", 1800, 716, "Creating a photo carousel post with visibility options"),
-        caption: { strong: "Parity first.", text: "Up to six photos and a visibility choice on every post, because teens notice when these are missing." },
-      },
-      {
-        type: "figure",
-        image: image("affirmation-flow.webp", 1800, 716, "Affirmation creation flow with Only me selected by default"),
+        wide: true,
+        image: image("affirmation.webp", 2000, 1286, "Daily affirmation reminders, choosing how to create one, writing it with its visibility options, and a generated affirmation"),
         caption: { strong: "Different defaults for different vulnerability.", text: "Affirmations start as \"Only me\"; sharing is a choice." },
       },
     ],
