@@ -50,13 +50,15 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
  */
 function readInitialMode(): ThemeMode {
   if (typeof document === "undefined") return "light";
+  // The site ships light only for now (designer's decision): a visitor's system
+  // or stored preference is ignored. The DevBar toggle still works in development.
+  if (!import.meta.env.DEV) return "light";
   try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored === "light" || stored === "dark") return stored;
+    if (localStorage.getItem(STORAGE_KEY) === "dark") return "dark";
   } catch {
     // localStorage throws in some privacy modes. Not worth failing over.
   }
-  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return "light";
 }
 
 export function ThemeProvider({
