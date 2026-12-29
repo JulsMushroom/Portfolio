@@ -20,7 +20,7 @@ type HeroProps = {
 export function Hero({ base, hero, back, smallTitle = false }: HeroProps) {
   return (
     <header className="bg-primary px-6 pt-6 pb-12 text-primary-foreground lg:pb-16">
-      <Reading className="grid max-w-6xl items-center gap-8 lg:grid-cols-[11fr_9fr]">
+      <Reading className={cn("grid max-w-6xl items-center gap-8", hero.image && "lg:grid-cols-[11fr_9fr]")}>
         <div className="flex flex-col items-start gap-8">
           <Button
             asChild
@@ -66,7 +66,7 @@ export function Hero({ base, hero, back, smallTitle = false }: HeroProps) {
             <DownloadCvButton className="flex-1 text-primary-foreground sm:flex-none" />
           </div>
         </div>
-        <CaseImageView base={base} image={hero.image} eager />
+        {hero.image && <CaseImageView base={base} image={hero.image} eager />}
       </Reading>
     </header>
   );
@@ -74,18 +74,37 @@ export function Hero({ base, hero, back, smallTitle = false }: HeroProps) {
 
 const impactIcons = { launch: RocketIcon, tokens: PaletteIcon, safety: ShieldCheckIcon } as const;
 
+/** One large emoji as the card's illustration; the text below carries the meaning. */
+const impactScenes = { speed: "⚡", replaced: "🗿" } as const;
+
+function ImpactScene({ scene }: { scene: keyof typeof impactScenes }) {
+  return (
+    <div aria-hidden className="flex size-20 items-center justify-center rounded-lg bg-primary text-5xl">
+      {impactScenes[scene]}
+    </div>
+  );
+}
+
 export function ImpactStrip({ items }: { items: CaseStudy["impactStrip"] }) {
   return (
     <div className="px-6 pt-12 lg:pt-16">
-      <Reading className="grid gap-4 md:grid-cols-3">
+      <Reading className={items.length === 2 ? "grid gap-4 md:grid-cols-2" : "grid gap-4 md:grid-cols-3"}>
         {items.map((item) => (
-          <Card key={item.title}>
+          <Card key={item.figure ?? item.title}>
             <CardHeader className="gap-2">
-              <IconCircle icon={impactIcons[item.icon]} />
-              <CardTitle>
-                <Text variant="articleLarge">{item.title}</Text>
-              </CardTitle>
-              <CardDescription className="text-base leading-7">{item.text}</CardDescription>
+              {item.icon === "speed" || item.icon === "replaced" ? (
+                <ImpactScene scene={item.icon} />
+              ) : (
+                item.icon && <IconCircle icon={impactIcons[item.icon]} />
+              )}
+              {/* The large number of a contrast ratio, one step up. */}
+              {item.figure && <span className="text-5xl font-semibold tracking-tight">{item.figure}</span>}
+              {item.title && (
+                <CardTitle>
+                  <Text variant="articleLarge">{item.title}</Text>
+                </CardTitle>
+              )}
+              {item.text && <CardDescription className="text-base leading-7 whitespace-pre-line">{item.text}</CardDescription>}
             </CardHeader>
           </Card>
         ))}

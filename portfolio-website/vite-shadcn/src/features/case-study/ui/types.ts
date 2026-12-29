@@ -5,7 +5,7 @@ export type RichText = ReadonlyArray<string | { strong: string } | { em: string 
 
 export type CaseImage = { file: string; alt: string; width: number; height: number };
 
-export type Caption = { strong: string; text: string };
+export type Caption = { strong?: string; text: string };
 
 export type Media =
   | { type: "figure"; image: CaseImage; caption?: Caption; /** "full" runs edge to edge. */
@@ -36,9 +36,10 @@ export type CaseStudy = {
     title: string;
     lead: string;
     meta: readonly Term[];
-    image: CaseImage;
+    image?: CaseImage;
   };
-  impactStrip: readonly { icon: "launch" | "tokens" | "safety"; title: string; text: string }[];
+  /** `figure` is a large number shown in place of the icon. */
+  impactStrip: readonly { icon?: "launch" | "tokens" | "safety" | "speed" | "replaced"; figure?: string; title?: string; text?: string }[];
   context: SectionMeta & { intro: string; quotes: readonly string[]; outro: string };
   problem: SectionMeta & { text: string };
   role: SectionMeta & { paragraphs: readonly RichText[]; media: Media };
