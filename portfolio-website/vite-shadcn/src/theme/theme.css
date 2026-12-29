@@ -51,7 +51,9 @@
  * Tailwind v4 has no darkMode config option — this @custom-variant IS the
  * configuration. Remove it and every dark: utility in the app stops working,
  * including all of shadcn's own. */
-@custom-variant dark (&:is(.dark *));
+/* .theme-tribela is a light-only page scope, so dark: utilities (including the
+ * ones inside components/ui) must not apply within it. */
+@custom-variant dark (&:is(.dark *):not(.theme-tribela, .theme-tribela *));
 
 @theme inline {
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
@@ -59,6 +61,10 @@
 
   --color-highlight: var(--highlight);
   --color-highlight-foreground: var(--highlight-foreground);
+
+  /* Defined only inside .theme-tribela. */
+  --color-brand-sage: var(--brand-sage);
+  --color-brand-sage-foreground: var(--brand-sage-foreground);
 
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -203,6 +209,35 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.439 0 0);
+}
+
+/* ── Tribela case study ──
+ * The client's colours, scoped to the case study page wrapper and identical
+ * with or without .dark on <html>. Blue and sage are surfaces, never text. */
+.theme-tribela {
+  color-scheme: light;
+  --background: oklch(1.0000 0 0); /* #FFFFFF */
+  --foreground: oklch(0.2130 0.0127 264.3); /* #16191F */
+  --card: oklch(1.0000 0 0); /* #FFFFFF */
+  --card-foreground: oklch(0.2130 0.0127 264.3); /* #16191F */
+  --popover: oklch(1.0000 0 0); /* #FFFFFF */
+  --popover-foreground: oklch(0.2130 0.0127 264.3); /* #16191F */
+  --primary: oklch(0.8029 0.0501 254.1); /* #A9C1DF */
+  --primary-foreground: oklch(0.2130 0.0127 264.3); /* #16191F */
+  --secondary: oklch(0.9495 0.0143 254.6); /* #E8EFF8 */
+  --secondary-foreground: oklch(0.2130 0.0127 264.3); /* #16191F */
+  --muted: oklch(0.9495 0.0143 254.6); /* #E8EFF8 */
+  --muted-foreground: oklch(0.4377 0.0248 264.3); /* #4B5260 */
+  --accent: oklch(0.9425 0.0192 133.1); /* #E7EFE2 */
+  --accent-foreground: oklch(0.2130 0.0127 264.3); /* #16191F */
+  --border: oklch(0.9060 0.0110 95.2); /* #E2E0D8 */
+  --input: oklch(0.9060 0.0110 95.2); /* #E2E0D8 */
+  --ring: oklch(0.2130 0.0127 264.3); /* #16191F */
+  --brand-sage: oklch(0.7882 0.0655 135.3); /* #A8C49A */
+  --brand-sage-foreground: oklch(0.2130 0.0127 264.3); /* #16191F */
+  /* Derived on :root from the app palette, so derived again here. */
+  --secondary-hover: color-mix(in oklch,var(--secondary),var(--foreground) 5%);
+  --muted-hover: color-mix(in oklch,var(--muted),var(--foreground) 5%);
 }
 
 @layer base {

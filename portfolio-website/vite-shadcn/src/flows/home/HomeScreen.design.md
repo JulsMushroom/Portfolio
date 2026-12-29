@@ -1,6 +1,6 @@
 # HomeScreen
 
-Status: approved 2026-11-25 · e9fd03f82079
+Status: approved 2026-12-29 · a3548a888046
 
 <!-- facts:begin (generated from code; never edit by hand) -->
 - **View:** HomeScreen (`src/flows/home/HomeScreen.tsx`)
@@ -8,10 +8,10 @@ Status: approved 2026-11-25 · e9fd03f82079
 - **Route:** `/`
 - **Flow:** Home
 - **Role:** visitor
-- **Opened from:** PageStubScreen (link)
+- **Opened from:** CaseStudyStubScreen (link); PageStubScreen (link)
 - **Exits:** a computed address (link)
 - **States:** no stories yet
-- **Data:** `navItems?: NavItem[]`; `profile?: Profile`
+- **Data:** `navItems?: NavItem[]`; `profile?: Profile`; `projects?: Project[]`
 - **Custom components:** none
 <!-- facts:end -->
 
@@ -24,12 +24,15 @@ The first screen a hiring manager, design leader, recruiter or peer sees. In a f
 - "View my work" scrolls to `#work`. "Get in touch" goes to `/contact`. Replace the stub with the real contact destination.
 - Below `lg` the nav links collapse into a "Menu" button that opens a right-hand sheet with the same four links. Choosing a link closes the sheet.
 - All text, links and the next-work label come in through the `profile` and `navItems` props, so they can come from a CMS later.
-- The next-work card is the top of the first case study. Today it only shows a label ("Selected work") and an index ("01"). Replace it with the real first case study.
+- Selected work shows the `projects` prop as a masonry grid: one column, two from `md`, three from `xl`. Order runs down each column.
+- Filter tabs: All (default), Branding, Web Design, Mobile Apps. A project can be in several categories. Switching tabs replays the entry animation.
+- Each card fades and rises in the first time it scrolls into view. With reduced motion turned on, cards are simply visible.
+- "View Case Study" appears on hover or keyboard focus and goes to `/work/:id` (a stub for now). On touch screens it is always visible.
 
 ## Why this shape
 - One accent colour, highlighter yellow, used in only two places: the mark behind "UX debt" and the primary button. Everything else is black, white and grey (rule R2).
 - The headline is two lines at 1728px wide and set at 64px in Geist SemiBold with tight tracking. It scales down with the viewport until `lg`, then wraps naturally.
-- The portrait is about 48% of the screen width, black and white, and bleeds off the bottom of the first viewport. It is smaller than before so the top of the first case-study card can peek in under it and signal that work follows.
+- The portrait is about 48% of the screen width, black and white, and bleeds off the bottom of the first viewport. It is smaller than before so the Selected work heading and filters can peek in under it and signal that work follows.
 - One left edge (96px on large screens, 24px on small) is shared by the nav, text and buttons. Spacing follows an 8px scale: eyebrow to headline 16, headline to summary 32, summary to buttons 40.
 - Primary is a filled yellow pill, secondary is an outlined pill. Both are 48px high.
 - On small screens the portrait comes first, cropped to head and shoulders, then the text, then full-width stacked buttons.
@@ -41,5 +44,8 @@ The first screen a hiring manager, design leader, recruiter or peer sees. In a f
 ## Open questions
 - The portrait image (`public/images/portrait.jpg`, 0.9 MB) was exported from Figma with the page grey (#F3F4F4) baked in as its background, so it blends into the page. In dark mode that grey rectangle would show. A transparent cut-out would fix that, and should be compressed further before launch.
 - "Menu" on small screens is new copy that is not in the original content.
-- The first-case-study card is a placeholder with no real content yet.
+- Only Tribela has a real thumbnail. The other five are abstract placeholder artwork in `public/images/work/`.
+- Impact statements come from the CV and describe scope, not measured results. Replace with real metrics where they exist and can be shared.
+- "All" was added to the three requested categories so visitors can see everything at once.
+- Client work has descriptive titles, as on the CV. Confirm that each project may be shown.
 - The page title in `index.html` is still "scaffold". It sits outside the designer's folders, so a developer should change it.
