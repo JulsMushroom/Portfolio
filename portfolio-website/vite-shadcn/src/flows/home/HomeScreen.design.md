@@ -37,8 +37,9 @@ The first screen a hiring manager, design leader, recruiter or peer sees. In a f
 - The portrait is about 48% of the screen width, black and white, and bleeds off the bottom of the first viewport. It is smaller than before so the Selected work heading and filters can peek in under it and signal that work follows.
 - One left edge (96px on large screens, 24px on small) is shared by the nav, text and buttons. Spacing follows an 8px scale: eyebrow to headline 16, headline to summary 32, summary to buttons 40.
 - Primary is a filled yellow pill, secondary is an outlined pill. Both are 48px high.
-- On small screens the role, headline, summary and both buttons fit in the first screen. The portrait takes the height that is left, fades into the page towards the bottom, and the text starts over the faded part. The two buttons share one row; on very narrow screens the second moves to its own line.
+- On small screens the role, headline, summary and both buttons come first, and the portrait sits below them (designer's choice). It takes the height that is left, at least 320px, with no fade (designer's choice). The two buttons share one row; on very narrow screens the second moves to its own line.
 
+- In the dark theme the hero and nav sit on the same grey as the project cards, and the work list stays darker (designer's choice).
 - In the light theme the work list is a white block with light grey cards, set apart from the grey hero. It overlaps the hero like a large card, with rounded top corners and a faint shadow.
 
 - The hero also offers "Download CV" (the PDF), so a recruiter does not have to open the CV page.
@@ -53,7 +54,7 @@ The first screen a hiring manager, design leader, recruiter or peer sees. In a f
 - A text-only secondary button with an arrow: the outlined pill keeps the copy exactly as written.
 
 ## Open questions
-- The portrait (`public/images/portrait.webp`, 0.5 MB) is a transparent cut-out, so it sits on either theme. The left shoulder, cut off in the photo, was extended from the fabric next to it.
+- The portrait (`public/images/portrait.webp`, 0.5 MB) is a transparent cut-out, so it sits on either theme. Both shoulders, cut off in the photo, were extended with fabric from the robe.
 - "Menu" on small screens is new copy that is not in the original content.
 - Only Tribela has a real thumbnail. The other five are abstract placeholder artwork in `public/images/work/`.
 - Impact statements come from the CV and describe scope, not measured results. Replace with real metrics where they exist and can be shared.
