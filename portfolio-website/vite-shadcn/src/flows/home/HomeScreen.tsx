@@ -7,7 +7,7 @@
 // block on the left and a black-and-white portrait on the right, their top edges
 // aligned and the portrait cut off at the bottom of the first viewport, and the "Selected work" heading peeking in at the bottom
 // of the viewport to signal that work follows. Below `lg` the page
-// stacks: portrait (head and shoulders) first, then text, then full-width CTAs.
+// stacks: text and full-width CTAs first, then the portrait (head and shoulders).
 
 import { ChevronsDownIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -65,36 +65,14 @@ export default function HomeScreen({
   const filters = ["All", ...projectCategories];
 
   return (
-    <main className="relative isolate overflow-x-clip bg-background text-foreground">
+    <main className="relative isolate overflow-x-clip bg-background text-foreground dark:bg-card">
       <SiteHeader name={profile.name} navItems={navItems} />
 
       {/* Two columns on large screens, both starting at the same top edge. */}
       <div className="relative flex min-h-[calc(100svh-var(--devbar-height)-4.125rem)] flex-col lg:grid lg:min-h-[calc(100svh-13rem)] lg:grid-cols-[52fr_48fr]">
-        {/* Portrait — in flow and first on small screens; the right column on
-            large ones, cut off by the bottom of the hero. */}
-        <div className="relative mx-auto min-h-48 w-full max-w-xl flex-1 lg:pointer-events-none lg:order-2 lg:mx-0 lg:min-h-0 lg:w-auto lg:flex-none lg:mt-[calc(clamp(3rem,10svh,8rem)-60px)] lg:h-auto lg:max-w-none lg:overflow-x-visible lg:overflow-y-clip">
-          <img
-            src={profile.portrait.src}
-            alt={profile.portrait.alt}
-            width={1910}
-            height={1979}
-            className="absolute inset-0 h-full w-full max-w-none object-cover object-top lg:right-0 lg:left-auto lg:w-[115%] lg:object-top-left"
-          />
-          {/* Small screens: the photo dissolves into the page instead of being cut. */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-b from-transparent to-background lg:hidden"
-          />
-          {/* Wider than the photo: soften its straight right edge too. */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-y-0 right-0 hidden w-20 bg-linear-to-r from-transparent to-background sm:block lg:hidden"
-          />
-        </div>
-
         <section
           aria-label="Introduction"
-          className="relative z-10 -mt-16 flex flex-col px-6 pt-8 pb-24 sm:-mt-24 lg:mt-0 lg:pb-20 lg:pt-[clamp(3rem,10svh,8rem)] lg:pr-6 lg:pl-24"
+          className="relative z-10 flex flex-col px-6 pt-4 pb-6 lg:pb-20 lg:pt-[clamp(3rem,10svh,8rem)] lg:pr-6 lg:pl-24"
         >
           <div className="flex flex-col items-start">
             <div className="flex flex-col gap-4">
@@ -122,6 +100,18 @@ export default function HomeScreen({
             </div>
           </div>
         </section>
+
+        {/* Portrait — below the text on small screens; the right column on
+            large ones, cut off by the bottom of the hero. */}
+        <div className="relative mx-auto min-h-80 w-full max-w-xl flex-1 lg:pointer-events-none lg:order-2 lg:mx-0 lg:min-h-0 lg:w-auto lg:flex-none lg:mt-[calc(clamp(3rem,10svh,8rem)-60px)] lg:h-auto lg:max-w-none lg:overflow-x-visible lg:overflow-y-clip">
+          <img
+            src={profile.portrait.src}
+            alt={profile.portrait.alt}
+            width={2158}
+            height={1979}
+            className="absolute inset-0 h-full w-full max-w-none object-cover object-top sm:object-contain sm:object-bottom lg:object-cover lg:right-0 lg:left-auto lg:w-[115%] lg:object-top-left"
+          />
+        </div>
 
         {/* Scroll cue: points at the work below, just above the sheet. */}
         <Button
