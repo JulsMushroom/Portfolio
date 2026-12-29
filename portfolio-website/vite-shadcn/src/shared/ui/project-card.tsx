@@ -1,5 +1,6 @@
 // A portfolio piece in the masonry grid: thumbnail, industry, title, impact.
-// "View Case Study" appears on hover or keyboard focus; on touch screens, which
+// "View Case Study" sits at the bottom of the thumbnail and appears on hover or
+// keyboard focus, without dimming the cover; on touch screens, which
 // have no hover, it is always visible.
 
 import { Link } from "@tanstack/react-router";
@@ -49,7 +50,7 @@ export function ProjectCard({ title, industry, impact, thumbnail, href, locked, 
             )}
           />
           {locked && <Badge className="absolute top-4 left-4">NDA · request access</Badge>}
-          <div className="absolute inset-0 flex items-end justify-center p-4 transition-opacity duration-300 group-focus-within/project:opacity-100 group-hover/project:opacity-100 [@media(hover:hover)]:items-center [@media(hover:hover)]:bg-scrim/40 [@media(hover:hover)]:opacity-0">
+          <div className="absolute inset-0 flex items-end justify-center p-4 transition-opacity duration-300 group-focus-within/project:opacity-100 group-hover/project:opacity-100 [@media(hover:hover)]:opacity-0">
             <Button asChild variant="highlight" size="xl">
               <Link to={href} aria-label={`View Case Study: ${title}`}>
                 View Case Study
