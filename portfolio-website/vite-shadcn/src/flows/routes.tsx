@@ -15,6 +15,8 @@ import type { ComponentType } from "react";
 import HomeScreen from "./home/HomeScreen";
 import CvScreen from "./cv/CvScreen";
 import PageStubScreen from "./pages/PageStubScreen";
+import CaseStudyStubScreen from "./work/CaseStudyStubScreen";
+import TribelaScreen from "./work/TribelaScreen";
 
 export type FlowRoute = {
   /** "/" | "loans" | ":id". Nested under the parent's path. */
@@ -47,6 +49,21 @@ export const routes: FlowRoute[] = [
     path: "cv",
     component: CvScreen,
     meta: { role: "visitor", flow: "CV", label: "CV" },
+  },
+  {
+    path: "work/tribela",
+    component: TribelaScreen,
+    meta: { role: "visitor", flow: "Work", label: "Tribela case study" },
+  },
+  {
+    path: "work/:id",
+    component: CaseStudyStubScreen,
+    meta: {
+      role: "visitor",
+      flow: "Work",
+      label: "Case study (stub)",
+      sampleParams: { id: "wellness" },
+    },
   },
   {
     // Stub destinations for /about and /contact until they are designed.

@@ -5,15 +5,17 @@
 //
 // Layout in one breath: nav on top, a black-and-white portrait bleeding off the
 // bottom edge of the first viewport on the right, the text block vertically
-// centred on the left, and the top of the first case-study card peeking in at
-// the bottom of the viewport to signal that work follows. Below `lg` the page
+// centred on the left, and the "Selected work" heading peeking in at the bottom
+// of the viewport to signal that work follows. Below `lg` the page
 // stacks: portrait (head and shoulders) first, then text, then full-width CTAs.
 
 import { Button } from "@/components/ui/button";
-import { Card, CardHeader } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ProjectCard } from "@/shared/ui/project-card";
 import { PageLink, SiteHeader, type NavItem } from "@/shared/ui/site-header";
 import { Heading, Text } from "@/shared/ui/typography";
 import { siteNav } from "../_mocks/nav";
+import { projectCategories, projects as mockProjects, type Project } from "../_mocks/projects";
 
 type Profile = {
   name: string;
@@ -24,7 +26,7 @@ type Profile = {
   primaryCta: NavItem;
   secondaryCta: NavItem;
   portrait: { src: string; alt: string };
-  nextWork: { label: string; index: string };
+  workTitle: string;
 };
 
 const defaultProfile: Profile = {
@@ -40,17 +42,23 @@ const defaultProfile: Profile = {
   primaryCta: { label: "View my work", href: "#work" },
   secondaryCta: { label: "Get in touch", href: "/contact" },
   portrait: { src: "/images/portrait.jpg", alt: "Portrait of Yuliya Babkina" },
-  nextWork: { label: "Selected work", index: "01" },
+  workTitle: "Selected work",
 };
 
 type Props = {
   /** Mock default so the screen renders standalone. Dev overrides it later. */
   navItems?: NavItem[];
   profile?: Profile;
+  projects?: Project[];
 };
 
-export default function HomeScreen({ navItems = siteNav, profile = defaultProfile }: Props) {
+export default function HomeScreen({
+  navItems = siteNav,
+  profile = defaultProfile,
+  projects = mockProjects,
+}: Props) {
   const { headline } = profile;
+  const filters = ["All", ...projectCategories];
 
   return (
     <main className="relative isolate overflow-x-clip bg-background text-foreground">
@@ -115,22 +123,48 @@ export default function HomeScreen({ navItems = siteNav, profile = defaultProfil
         </div>
       </section>
 
-      {/* Next case study — its top 104px peeks into the first viewport. */}
+      {/* Selected work — its heading and filters peek into the first viewport. */}
       <section
         id="work"
-        aria-label={profile.nextWork.label}
-        className="relative z-10 px-6 lg:px-24"
+        aria-labelledby="work-title"
+        className="relative z-10 bg-background px-6 pt-6 pb-24 lg:px-24"
       >
-        <Card className="min-h-[28rem] rounded-b-none rounded-t-3xl ring-0 [--card-spacing:--spacing(8)]">
-          <CardHeader className="flex items-start justify-between">
-            <Text variant="muted" className="text-base font-medium">
-              {profile.nextWork.label}
-            </Text>
-            <Text variant="muted" className="text-base font-medium">
-              {profile.nextWork.index}
-            </Text>
-          </CardHeader>
-        </Card>
+        <Tabs defaultValue="All" className="gap-8">
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <Heading level={1} as="h2" id="work-title">
+              {profile.workTitle}
+            </Heading>
+            <TabsList
+              aria-label="Filter projects by category"
+              className="no-scrollbar max-w-full justify-start overflow-x-auto"
+            >
+              {filters.map((filter) => (
+                <TabsTrigger key={filter} value={filter} className="px-2 sm:px-3">
+                  {filter}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </div>
+
+          {filters.map((filter) => (
+            <TabsContent key={filter} value={filter}>
+              <div className="columns-1 gap-6 md:columns-2 xl:columns-3">
+                {projects
+                  .filter((p) => filter === "All" || p.categories.some((c) => c === filter))
+                  .map((project) => (
+                    <ProjectCard
+                      key={project.id}
+                      title={project.title}
+                      industry={project.industry}
+                      impact={project.impact}
+                      thumbnail={project.thumbnail}
+                      href={`/work/${project.id}`}
+                    />
+                  ))}
+              </div>
+            </TabsContent>
+          ))}
+        </Tabs>
       </section>
     </main>
   );

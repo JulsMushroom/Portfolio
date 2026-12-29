@@ -46,12 +46,32 @@ const headingVariants = cva("text-foreground scroll-m-20", {
       2: "text-2xl font-semibold tracking-tight",
       3: "text-lg font-semibold tracking-tight",
       4: "text-base font-medium tracking-tight",
+      // Long-form case study scale (shadcn typography recipe). Pass `as` to
+      // pick the tag.
+      articleTitle: "text-4xl font-extrabold tracking-tight text-balance lg:text-5xl",
+      articleSection: "text-3xl font-semibold tracking-tight",
+      articleSub: "text-2xl font-semibold tracking-tight",
     },
   },
   defaultVariants: { level: 2 },
 });
 
-type HeadingLevel = "display" | 1 | 2 | 3 | 4;
+type HeadingLevel =
+  | "display"
+  | 1
+  | 2
+  | 3
+  | 4
+  | "articleTitle"
+  | "articleSection"
+  | "articleSub";
+
+const defaultTags = {
+  display: "h1",
+  articleTitle: "h1",
+  articleSection: "h2",
+  articleSub: "h3",
+} as const;
 
 export function Heading({
   level = 2,
@@ -73,7 +93,7 @@ export function Heading({
     as?: "h1" | "h2" | "h3" | "h4" | "div";
   }) {
   // "display" is a visual size, not an outline level: it renders an <h1>.
-  const Tag = as ?? (level === "display" ? "h1" : (`h${level}` as const));
+  const Tag = as ?? (typeof level === "number" ? (`h${level}` as const) : defaultTags[level]);
   return (
     <Tag
       data-slot="heading"
@@ -95,6 +115,14 @@ const textVariants = cva("", {
       eyebrow: "text-base font-medium text-muted-foreground lg:text-lg",
       // Opening paragraph under a hero headline (21px on large screens).
       intro: "text-lg leading-7 text-foreground/85 lg:text-[1.3125rem] lg:leading-8",
+      // Long-form case study scale (shadcn typography recipe).
+      articleP: "text-base leading-7 [&:not(:first-child)]:mt-6",
+      articleLead: "text-xl text-muted-foreground",
+      articleLarge: "text-lg font-semibold",
+      articleSmall: "text-sm leading-none font-medium",
+      // Term above a description: body size, so it never reads as smaller than its text.
+      articleLabel: "text-base leading-7 font-semibold",
+      articleCaption: "text-sm leading-6 text-muted-foreground",
     },
   },
   defaultVariants: { variant: "body" },
